@@ -1,0 +1,17 @@
+# PyCharm
+.idea/
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database files
+*.db
+*.sqlite
+
+# Env
+.env

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if action == 'create' %}Новое блюдо{% else %}Редактирование блюда{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+
+    <h2 class="mb-3">
+        {% if action == 'create' %}
+            Новое блюдо
+        {% else %}
+            Редактирование блюда
+        {% endif %}
+    </h2>
+
+    <form method="post">
+
+        <!-- Ресторан -->
+        <div class="mb-3">
+            <label class="form-label">Ресторан *</label>
+            <select name="restaurant_id" class="form-select" required>
+                {% for r in restaurants %}
+                <option value="{{ r.RestaurantID }}"
+                    {% if dish and dish.RestaurantID == r.RestaurantID %}selected{% endif %}>
+                    {{ r.Name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Название блюда -->
+        <div class="mb-3">
+            <label class="form-label">Название блюда *</label>
+            <input type="text" name="name" class="form-control" required
+                   value="{{ dish.Name if dish else '' }}">
+        </div>
+
+        <!-- Категория -->
+        <div class="mb-3">
+            <label class="form-label">Категория</label>
+            <input type="text" name="category" class="form-control"
+                   value="{{ dish.Category if dish else '' }}"
+                   placeholder="Салаты, горячее, супы и т.д.">
+        </div>
+
+        <!-- Цена -->
+        <div class="mb-3">
+            <label class="form-label">Цена *</label>
+            <input type="number" step="0.01" min="0" name="price" class="form-control" required
+                   value="{{ dish.Price if dish else '' }}">
+        </div>
+
+        <!-- Наличие -->
+        <div class="form-check mb-3">
+            <input type="checkbox" name="is_available" id="is_available"
+                   class="form-check-input"
+                   {% if not dish or dish.IsAvailable %}checked{% endif %}>
+            <label for="is_available" class="form-check-label">В наличии</label>
+        </div>
+
+        <!-- Кнопки -->
+        <button class="btn btn-success">
+            <i class="bi bi-check2-circle"></i> Сохранить
+        </button>
+
+        <a href="{{ url_for('dishes_list') }}" class="btn btn-secondary">
+            Отмена
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

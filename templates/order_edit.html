@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Заказ №{{ order.OrderID }}{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+    <h2 class="mb-3">Заказ №{{ order.OrderID }}</h2>
+
+    <p>
+        <b>Дата:</b> {{ order.OrderDateTime }}<br>
+        <b>Статус:</b> {{ order.Status }}<br>
+        <b>Сумма заказа:</b> {{ order.TotalAmount }} ₸
+    </p>
+</div>
+
+<!-- Позиции заказа -->
+<div class="card p-4 shadow-sm mb-4">
+    <h4 class="mb-3">Позиции</h4>
+
+    <table class="table table-hover table-bordered bg-white rounded">
+        <thead>
+            <tr>
+                <th>Блюдо</th>
+                <th>Цена</th>
+                <th>Кол-во</th>
+                <th>Сумма</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.DishName }}</td>
+                <td>{{ item.Price }} ₸</td>
+                <td>{{ item.Quantity }}</td>
+                <td>{{ item.Price * item.Quantity }} ₸</td>
+
+                <td class="text-end">
+                    <form action="{{ url_for('order_delete_item', item_id=item.OrderItemID) }}"
+                          method="post" style="display:inline-block;">
+                        <button class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i> Удалить
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Добавление блюда -->
+<div class="card p-4 shadow-sm">
+    <h4 class="mb-3">Добавить блюдо</h4>
+
+    <form method="post" action="{{ url_for('order_add_item', order_id=order.OrderID) }}">
+
+        <div class="mb-3">
+            <label class="form-label">Выберите блюдо</label>
+            <select name="dish_id" class="form-select">
+                {% for d in dishes %}
+                <option value="{{ d.DishID }}" data-price="{{ d.Price }}">
+                    {{ d.Name }} — {{ d.Price }} ₸
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Количество</label>
+            <input type="number" name="quantity" value="1" min="1" class="form-control">
+        </div>
+
+        <input type="hidden" name="price" id="priceInput">
+
+        <button class="btn btn-

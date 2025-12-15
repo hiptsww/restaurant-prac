@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if action == 'create' %}Новый ресторан{% else %}Редактирование ресторана{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+    <h2 class="mb-3">
+        {% if action == 'create' %}
+            Новый ресторан
+        {% else %}
+            Редактирование ресторана
+        {% endif %}
+    </h2>
+
+    <form method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Название *</label>
+            <input type="text" name="name" class="form-control"
+                   value="{{ restaurant.Name if restaurant else '' }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Город</label>
+            <input type="text" name="city" class="form-control"
+                   value="{{ restaurant.City if restaurant else '' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Адрес</label>
+            <input type="text" name="address" class="form-control"
+                   value="{{ restaurant.Address if restaurant else '' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Телефон</label>
+            <input type="text" name="phone" class="form-control"
+                   value="{{ restaurant.Phone if restaurant else '' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Время работы</label>
+            <input type="text" name="opening_hours" class="form-control"
+                   value="{{ restaurant.OpeningHours if restaurant else '' }}"
+                   placeholder="Например: 10:00–23:00">
+        </div>
+
+        <button class="btn btn-success" type="submit">
+            <i class="bi bi-check2-circle"></i> Сохранить
+        </button>
+
+        <a href="{{ url_for('restaurants_list') }}" class="btn btn-secondary">
+            Отмена
+        </a>
+
+    </form>
+</div>
+
+{% endblock %}

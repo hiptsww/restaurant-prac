@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if action == 'create' %}Новый стол{% else %}Редактирование стола{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+    <h2 class="mb-3">
+        {% if action == 'create' %}
+            Новый стол
+        {% else %}
+            Редактирование стола
+        {% endif %}
+    </h2>
+
+    <form method="post">
+
+        <!-- Ресторан -->
+        <div class="mb-3">
+            <label class="form-label">Ресторан *</label>
+            <select name="restaurant_id" class="form-select" required>
+                {% for r in restaurants %}
+                <option value="{{ r.RestaurantID }}"
+                    {% if table and table.RestaurantID == r.RestaurantID %}selected{% endif %}>
+                    {{ r.Name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Номер стола -->
+        <div class="mb-3">
+            <label class="form-label">Номер стола *</label>
+            <input type="number" name="table_number" class="form-control" required
+                   value="{{ table.TableNumber if table else '' }}">
+        </div>
+
+        <!-- Количество мест -->
+        <div class="mb-3">
+            <label class="form-label">Количество мест *</label>
+            <input type="number" name="seats" class="form-control" required min="1"
+                   value="{{ table.Seats if table else '' }}">
+        </div>
+
+        <!-- Активность -->
+        <div class="form-check mb-3">
+            <input type="checkbox" name="is_active" id="is_active" class="form-check-input"
+                   {% if not table or table.IsActive %}checked{% endif %}>
+            <label for="is_active" class="form-check-label">Активен</label>
+        </div>
+
+        <!-- Кнопки -->
+        <button class="btn btn-success">
+            <i class="bi bi-check2-circle"></i> Сохранить
+        </button>
+
+        <a href="{{ url_for('tables_list') }}" class="btn btn-secondary">Отмена</a>
+
+    </form>
+</div>
+
+{% endblock %}

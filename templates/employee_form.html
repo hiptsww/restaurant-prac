@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if action == 'create' %}Новый сотрудник{% else %}Редактирование сотрудника{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+
+    <h2 class="mb-3">
+        {% if action == 'create' %}
+            Новый сотрудник
+        {% else %}
+            Редактирование сотрудника
+        {% endif %}
+    </h2>
+
+    <form method="post">
+
+        <!-- Ресторан -->
+        <div class="mb-3">
+            <label class="form-label">Ресторан *</label>
+            <select name="restaurant_id" class="form-select" required>
+                {% for r in restaurants %}
+                <option value="{{ r.RestaurantID }}"
+                    {% if employee and employee.RestaurantID == r.RestaurantID %}selected{% endif %}>
+                    {{ r.Name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- ФИО -->
+        <div class="mb-3">
+            <label class="form-label">ФИО *</label>
+            <input type="text" name="fullname" class="form-control" required
+                   value="{{ employee.FullName if employee else '' }}">
+        </div>
+
+        <!-- Должность -->
+        <div class="mb-3">
+            <label class="form-label">Должность *</label>
+            <input type="text" name="position" class="form-control" required
+                   value="{{ employee.Position if employee else '' }}"
+                   placeholder="официант, администратор, повар...">
+        </div>
+
+        <!-- Телефон -->
+        <div class="mb-3">
+            <label class="form-label">Телефон</label>
+            <input type="text" name="phone" class="form-control"
+                   value="{{ employee.Phone if employee else '' }}">
+        </div>
+
+        <!-- Дата найма -->
+        <div class="mb-3">
+            <label class="form-label">Дата найма *</label>
+            <input type="date" name="hire_date" class="form-control" required
+                   value="{{ employee.HireDate if employee else '' }}">
+        </div>
+
+        <!-- Зарплата -->
+        <div class="mb-3">
+            <label class="form-label">Зарплата (₸) *</label>
+            <input type="number" name="salary" min="0" class="form-control" required
+                   value="{{ employee.Salary if employee else '' }}">
+        </div>
+
+        <!-- Кнопки -->
+        <button class="btn btn-success">
+            <i class="bi bi-check2-circle"></i> Сохранить
+        </button>
+
+        <a href="{{ url_for('employees_list') }}" class="btn btn-secondary">
+            Отмена
+        </a>
+
+    </form>
+</div>
+
+{% endblock %}

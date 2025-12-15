@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Столики{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+    <h2 class="mb-0">Столики</h2>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form method="get" class="row g-2 mb-0">
+        <div class="col-auto">
+            <label class="form-label">Ресторан:</label>
+        </div>
+        <div class="col-auto">
+            <select name="restaurant_id" class="form-select" onchange="this.form.submit()">
+                <option value="">Все рестораны</option>
+                {% for r in restaurants %}
+                <option value="{{ r.RestaurantID }}"
+                    {% if selected_restaurant_id and selected_restaurant_id|int == r.RestaurantID %}
+                        selected
+                    {% endif %}>
+                    {{ r.Name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+
+    <a href="{{ url_for('table_create') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Добавить стол
+    </a>
+</div>
+
+<table class="table table-hover table-bordered shadow-sm bg-white rounded">
+    <thead>
+        <tr>
+            <th>№ стола</th>
+            <th>Мест</th>
+            <th>Активен</th>
+            <th>Ресторан</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tables %}
+        <tr>
+            <td>{{ t.TableNumber }}</td>
+            <td>{{ t.Seats }}</td>
+            <td>{% if t.IsActive %}✔{% else %}❌{% endif %}</td>
+            <td>{{ t.RestaurantName }}</td>
+
+            <td class="text-end">
+                <a href="{{ url_for('table_edit', table_id=t.TableID) }}"
+                   class="btn btn-outline-warning btn-sm">
+                    <i class="bi bi-pencil"></i> Изменить
+                </a>
+
+                <form action="{{ url_for('table_delete', table_id=t.TableID) }}"
+                      method="post" style="display:inline-block"
+                      onsubmit="return confirm('Удалить стол?');">
+                    <button class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-trash"></i> Удалить
+                    </button>
+                </form>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

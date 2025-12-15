@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Новый заказ{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+    <h2 class="mb-3">Создание заказа</h2>
+
+    <form method="post">
+
+        <!-- Ресторан -->
+        <div class="mb-3">
+            <label class="form-label">Ресторан *</label>
+            <select name="restaurant_id" class="form-select" required>
+                {% for r in restaurants %}
+                <option value="{{ r.RestaurantID }}">
+                    {{ r.Name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Клиент -->
+        <div class="mb-3">
+            <label class="form-label">Клиент</label>
+            <select name="client_id" class="form-select">
+                <option value="">Без клиента</option>
+                {% for c in clients %}
+                <option value="{{ c.ClientID }}">
+                    {{ c.FullName }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Стол -->
+        <div class="mb-3">
+            <label class="form-label">Стол</label>
+            <select name="table_id" class="form-select">
+                <option value="">Без стола</option>
+                {% for t in tables %}
+                <option value="{{ t.TableID }}">
+                    Стол №{{ t.TableNumber }} (Ресторан {{ t.RestaurantID }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Кнопки -->
+        <button class="btn btn-success">
+            <i class="bi bi-check2-circle"></i> Создать заказ
+        </button>
+
+        <a href="{{ url_for('orders_list') }}" class="btn btn-secondary">Отмена</a>
+
+    </form>
+</div>
+
+{% endblock %}

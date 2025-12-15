@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if action == 'create' %}Новое бронирование{% else %}Редактирование бронирования{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+
+    <h2 class="mb-3">
+        {% if action == 'create' %}
+            Новое бронирование
+        {% else %}
+            Редактирование бронирования
+        {% endif %}
+    </h2>
+
+    <form method="post">
+
+        <!-- Ресторан -->
+        <div class="mb-3">
+            <label class="form-label">Ресторан *</label>
+            <select name="restaurant_id" class="form-select" required>
+                {% for r in restaurants %}
+                <option value="{{ r.RestaurantID }}"
+                    {% if reservation and reservation.RestaurantID == r.RestaurantID %}selected{% endif %}>
+                    {{ r.Name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Стол -->
+        <div class="mb-3">
+            <label class="form-label">Стол *</label>
+            <select name="table_id" class="form-select" required>
+                {% for t in tables %}
+                <option value="{{ t.TableID }}"
+                    {% if reservation and reservation.TableID == t.TableID %}selected{% endif %}>
+                    Стол №{{ t.TableNumber }} (Ресторан {{ t.RestaurantID }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Клиент -->
+        <div class="mb-3">
+            <label class="form-label">Клиент</label>
+            <select name="client_id" class="form-select">
+                <option value="">Без клиента</option>
+                {% for c in clients %}
+                <option value="{{ c.ClientID }}"
+                    {% if reservation and reservation.ClientID == c.ClientID %}selected{% endif %}>
+                    {{ c.FullName }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Начало -->
+        <div class="mb-3">
+            <label class="form-label">Начало *</label>
+            <input type="datetime-local" name="start"
+                   class="form-control"
+                   value="{{ reservation.StartDateTime if reservation else '' }}"
+                   required>
+        </div>
+
+        <!-- Конец -->
+        <div class="mb-3">
+            <label class="form-label">Конец *</label>
+            <input type="datetime-local" name="end"
+                   class="form-control"
+                   value="{{ reservation.EndDateTime if reservation else '' }}"
+                   required>
+        </div>
+
+        <!-- Персоны -->
+        <div class="mb-3">
+            <label class="form-label">Количество персон *</label>
+            <input type="number" min="1" name="persons" class="form-control" required
+                   value="{{ reservation.Persons if reservation else '' }}">
+        </div>
+
+        <!-- Статус -->
+        <div class="mb-3">
+            <label class="form-label">Статус *</label>
+            <select name="status" class="form-select">
+                <option value="Активна">Активна</option>
+                <option value="Отменена">Отменена</option>
+                <option value="Завершена">Завершена</option>
+            </select>
+        </div>
+
+        <!-- Кнопки -->
+        <button class="btn btn-success">
+            <i class="bi bi-check2-circle"></i> Сохранить
+        </button>
+
+        <a href="{{ url_for('reservations_list') }}" class="btn btn-secondary">Отмена</a>
+
+    </form>
+</div>
+
+{% endblock %}
